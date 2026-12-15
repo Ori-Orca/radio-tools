@@ -2,7 +2,7 @@
 
 用 **SEP、Aegean 和 PyBDSF** 在射电连续谱 FITS 图像上找源、画圈、导出星表，并与参考星表做位置匹配。可把高角分辨率图平滑到指定波束，为超分辨率实验生成对照样本。项目不包含模型训练或重建代码。
 
-## 用一张图试跑
+## 试跑示例
 
 在项目根目录执行以下命令。示例使用 [LoTSS DR2](https://www.lofar-surveys.org/dr2_release.html) 的 P17 天区官方 20″ 图，约 85 MB。只跑 SEP 时无需安装另两种检测器。
 
@@ -32,7 +32,7 @@ python radio_pybdsf.py data/P17-20.fits --out results/bdsf
 
 在 Linux ARM64 上，PyBDSF 可能需要按[上游编译说明](https://github.com/lofar-astron/PyBDSF)安装。若使用独立环境，把它放在项目的 `.bdsf/` 下。`run_all.sh` 优先使用 `.venv/bin/python`，仅在存在 `.bdsf/bin/python` 时用它跑 PyBDSF。公共处理逻辑在 `radio_common.py`。
 
-| 入口 | 每行代表什么 | 默认检测条件 |
+| 入口 | 每行代表的内容 | 默认检测条件 |
 | --- | --- | --- |
 | [radio_sep.py](radio_sep.py) | SEP 去混叠后的检测区域 | 背景以上 5σ，至少 5 个相连像素 |
 | [radio_aegean.py](radio_aegean.py) | Aegean 拟合的正向高斯分量 | 峰值 5σ，岛阈值 3σ |
