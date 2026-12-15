@@ -1,14 +1,12 @@
 # radio-tools · 射电连续谱图像源检测
 
-从一张射电 FITS 图像出发，用 **SEP、Aegean、PyBDSF** 找源、画圈、输出星表，再与参考星表做位置匹配。可将高角分辨率图像平滑为低分辨率样本，用于超分辨率实验的数据准备和结果评估。项目不含重建模型或训练权重。
+对射电 FITS 图像用 **SEP、Aegean、PyBDSF** 找源输出星表，再与参考星表做位置匹配。可将高角分辨率图像平滑为低分辨率样本。项目不含重建模型或训练权重。
 
-**第一次使用**建议依次完成环境安装、离线自检、P17 实验。已有图像想直接调参，可跳到[参数实验](#参数实验)。
+对已有图像调参，可跳到[参数实验](#参数实验)。
 
 ## 1. 安装环境
 
-推荐 Ubuntu 22.04、CPython 3.10 和 Bash。CPU 即可。完整 P17 实验建议预留 8 GB 内存和 6 GB 磁盘空间，实际用量取决于并行度和实验次数。Windows 可用 Ubuntu 22.04 的 WSL2，或用 VS Code Remote SSH 连接 Linux。
-
-私有仓库需要先接受协作邀请并完成 GitHub 登录。下载 ZIP 的用户解压后进入含 `setup.sh` 的目录，跳过克隆步骤。
+下载 ZIP 的用户解压后进入含 `setup.sh` 的目录，跳过克隆步骤。
 
 ```bash
 sudo apt-get update
@@ -39,11 +37,11 @@ bash setup.sh
 | `.venv` | SEP 1.4.1、AegeanTools 2.3.5、NumPy 2.2.6 | [主环境锁定文件](requirements-main.lock) |
 | `.bdsf` | PyBDSF 1.14.1、NumPy 1.26.4 | [分组源检测环境](requirements-bdsf.lock) |
 
-已在 Ubuntu 22.04.5 ARM64 上使用离线缓存包与独立编译依赖测试。x86_64 已验证依赖包可下载，未实机跑完整实验。没有网络的机器需要提前准备安装包和输入文件。
+已在 Ubuntu 22.04.5 ARM64 上使用离线缓存包与独立编译依赖测试。x86_64 已验证依赖包可下载。
 
 两套环境均使用 Astropy 6.1.7、SciPy 1.15.3 和 Pillow 12.3.0。ARM64 由 [build_arm.sh](build_arm.sh) 校验并编译固定版本源码。复现实验请用 `setup.sh`，旧的 `requirements.txt` 仅用于查阅单环境兼容范围。VS Code 中可选 `.venv/bin/python` 作主解释器，PyBDSF 使用下方明确给出的路径。
 
-## 2. 复现 P17 实验
+## 2. LoTSS-DR2-P17示例
 
 ```bash
 # 只下载、校验输入并生成参考表。想直接跑完整实验也可以跳过这行
@@ -80,7 +78,7 @@ Aegean 计数包含带标志位的分量。最近邻允许多条记录指向同�
 
 ## 参数实验
 
-先完成 `prepare`，再改变一个变量。下例只改检测阈值，其他设置保持一致。脚本会保存每档命令、运行日志、画圈图、星表和总表，不改源代码。
+下例只改检测阈值，其他设置保持一致。脚本会保存每档命令、运行日志、画圈图、星表和总表，不改源代码。
 
 ```bash
 bash sweep.sh
@@ -90,7 +88,7 @@ cat results/sweep/summary.csv
 METHOD=aegean SIGMAS="5" ISLAND=3 OUT=results/aeg-isl3 bash sweep.sh
 METHOD=aegean SIGMAS="5" ISLAND=4 OUT=results/aeg-isl4 bash sweep.sh
 
-# 换自己的图，没有对应星表时明确禁用匹配
+# 换图，没有对应星表时明确禁用匹配
 IMAGE=data/my.fits CATALOG="" METHOD=pybdsf SIGMAS="5 6" OUT=results/my bash sweep.sh
 ```
 
