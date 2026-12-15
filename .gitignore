@@ -1,0 +1,17 @@
+data/
+results/
+.venv/
+.bdsf/
+__pycache__/
+*.py[cod]
+*.fits
+*.fits.gz
+*.fit
+*.csv
+*.reg
+*.log
+*.zip
+.env
+.vscode/
+*.png
+

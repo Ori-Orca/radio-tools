@@ -1,0 +1,7 @@
+numpy>=1.26,<2.3
+scipy>=1.11
+astropy>=6
+Pillow>=10
+sep==1.4.1
+AegeanTools==2.3.5
+bdsf==1.14.1
